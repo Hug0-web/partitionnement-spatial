@@ -62,6 +62,7 @@ projet/
 ├── graphiques.py       courbes à partir des CSV
 ├── resultats/          mesures (CSV, sortie console, durée de la campagne)
 ├── figures/            SVG des structures, PNG des mesures
+├── presentation/       diapositives de l'oral
 ├── rapport.pdf         ce document mis en page
 └── README.md
 ```
@@ -378,6 +379,9 @@ En résumé :
 - **Quand tout bouge**, la grille gagne parce qu'elle est simple.
 - **Quand rien ne bouge ou que les objets sont en groupes**, le kd-tree gagne.
 - **À éviter** : la force brute avec des milliers d'objets.
+
+Les diapositives de l'oral reprennent ces résultats : [presentation/](presentation/).
+
 ## 7. Limites
  
 - Tout est en 2D avec des disques. En 3D le principe reste le même.
