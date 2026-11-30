@@ -2,7 +2,7 @@
 
 Projet d'algorithmique en C. Il compare cinq structures pour retrouver vite les objets proches dans un monde 2D : force brute, grille uniforme, grille hachée, kd-tree (réajusté, reconstruit, hybride) et Sweep and Prune, plus une version parallèle de chacune.
 
-- **Rapport complet** (modèle, algorithmes, tests, mesures, conclusions) : [RAPPORT.md](RAPPORT.md), ou [rapport.pdf](rapport.pdf) pour la version mise en page.
+- **Rapport complet** : [rapport.pdf](rapport.pdf).
 - **Diapositives de l'oral** : [Presentation partitionnement spatial.pptx](Presentation%20partitionnement%20spatial.pptx).
 
 ## Prérequis
@@ -11,7 +11,7 @@ Projet d'algorithmique en C. Il compare cinq structures pour retrouver vite les 
 |---|---|---|
 | Compilateur C | C11 (gcc ou clang) | Obligatoire |
 | `make` | n'importe laquelle | Obligatoire |
-| Threads POSIX (`pthread`) | — | Obligatoire : Linux, macOS ou WSL sous Windows |
+| Threads POSIX | — | Obligatoire : Linux, macOS ou WSL sous Windows |
 | Python 3 + matplotlib | Python ≥ 3.8 | Facultatif : seulement pour les courbes PNG |
 
 Sous Windows, le plus simple est de passer par WSL (Ubuntu) :
@@ -25,7 +25,7 @@ Sous macOS : `xcode-select --install`, puis `pip3 install matplotlib` si vous vo
 ## Démarrage rapide
 
 ```bash
-git clone https://github.com/djibril1212/partitionnement-spatial.git
+git clone https://github.com/Hug0-web/partitionnement-spatial.git
 cd partitionnement-spatial/src
 make          # compile ./spatial
 make test     # 404 vérifications, doit finir par « 0 échec(s) »
@@ -45,7 +45,7 @@ Toutes les commandes se lancent depuis `src/`. Les mesures écrivent dans `resul
 | `make grille` | Effet de la taille des cases | `resultats/grille.csv` |
 | `make etendue` | Monde de plus en plus étendu | `resultats/etendue.csv` |
 | `make parallele` | 1, 2, 4 et 8 threads | `resultats/parallele.csv` |
-| `make tout` | Tout ce qui précède (≈ 11 min sur un M1 Pro) | tous les fichiers ci-dessus |
+| `make tout` | Tout ce qui précède  | tous les fichiers ci-dessus |
 | `make graphiques` | Courbes à partir des CSV (matplotlib) | `figures/*.png` |
 | `make clean` | Supprime les fichiers compilés | — |
 
@@ -86,17 +86,3 @@ partitionnement-spatial/
 Chaque structure implémente la même interface, déclarée dans `algos.h` : `construire`, `requete_rect`, `requete_cercle`, `kppv`, `paires`, `mettre_a_jour` et `memoire`. Pour ajouter une structure, on écrit ces fonctions dans une variable `Algo`, on l'ajoute au tableau `TOUS_LES_ALGOS` de `algos.c` et on augmente `NB_ALGOS` dans `algos.h` : les tests et les mesures parcourent ce tableau, donc ils la prennent en compte sans autre changement.
 
 Le `Makefile` compile avec `-ffp-contract=off`. Ce n'est pas un oubli : sans cette option, les arrondis peuvent différer d'un fichier à l'autre, et les tests contre la force brute échouent.
-
-## Répartition du travail
-
-| Membre | Partie |
-|---|---|
-| Djibril | Force brute, grille uniforme, grille hachée (`naif.c`, `grille.c/.h`, `hachage.c/.h`) |
-| Hugo | kd-tree, Sweep and Prune, tests (`kdtree.c/.h`, `sap.c`, `tests.c`) |
-| Staël | Version parallèle, courbes, présentation (`parallele.c/.h`, `graphiques.py`, diapositives) |
-
-## Problèmes fréquents
-
-- **`FileNotFoundError: resultats/....csv`** en lançant `graphiques.py` : les mesures n'ont pas été lancées, ou le script n'est pas lancé depuis la racine. Faites `cd src && make tout && make graphiques`.
-- **`git status` montre des dizaines de fichiers modifiés sous Windows** alors que rien n'a changé : ce sont les fins de ligne (CRLF). Lancez `git config --global core.autocrlf true` puis `git checkout -- .`. Ne commitez pas ces changements.
-- **`pthread.h` introuvable sous Windows** : compilez dans WSL, pas avec MinGW/MSVC.
