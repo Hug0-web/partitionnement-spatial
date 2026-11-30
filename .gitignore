@@ -1,0 +1,4 @@
+*.o
+src/spatial
+src/tests
+__pycache__/
